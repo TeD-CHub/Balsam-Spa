@@ -198,6 +198,7 @@
       min-height: 2.75rem;
       align-items: center;
       justify-content: center;
+      gap: 0.6rem;
       padding: 0.8rem 1.25rem;
       border: 1px solid var(--color-accent);
       border-radius: 999px;
@@ -760,8 +761,18 @@
       font-size: 0.84rem;
     }
 
+    .contact__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .contact__whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+    }
+
     .contact__call svg,
-    .whatsapp-float svg,
     .mobile-call-bar svg {
       width: 1.2rem;
       height: 1.2rem;
@@ -770,6 +781,17 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-width: 1.8;
+    }
+
+    .whatsapp-icon {
+      display: block;
+      width: 1.2rem;
+      height: 1.2rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
     }
 
     .contact__info {
@@ -885,12 +907,23 @@
       color: #FFFFFF;
       box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 24%);
       touch-action: manipulation;
+      animation: whatsapp-pulse 2.8s ease-out infinite;
     }
 
     .whatsapp-float svg {
-      width: 1.65rem;
-      height: 1.65rem;
-      stroke-width: 1.5;
+      width: 60%;
+      height: 60%;
+    }
+
+    @keyframes whatsapp-pulse {
+      0%,
+      100% {
+        box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 24%), 0 0 0 0 rgb(37 211 102 / 36%);
+      }
+
+      55% {
+        box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 24%), 0 0 0 0.5rem rgb(37 211 102 / 0%);
+      }
     }
 
     .mobile-call-bar {
@@ -1001,6 +1034,11 @@
     .site-footer__social .social-icon--fill {
       fill: currentColor;
       stroke: none;
+    }
+
+    .site-footer__social .whatsapp-icon {
+      width: 1.2rem;
+      height: 1.2rem;
     }
 
     .site-footer__bottom {
@@ -1221,8 +1259,8 @@
       .whatsapp-float {
         right: 1.75rem;
         bottom: 1.75rem;
-        width: 3.8rem;
-        height: 3.8rem;
+        width: 3.75rem;
+        height: 3.75rem;
       }
     }
 
@@ -1288,8 +1326,17 @@
       }
 
       .whatsapp-float:hover,
+      .contact__whatsapp:hover,
       .site-footer__social:hover {
         transform: translateY(-2px);
+      }
+
+      .contact__whatsapp {
+        transition: filter 180ms ease, transform 180ms ease;
+      }
+
+      .contact__whatsapp:hover {
+        filter: brightness(1.06);
       }
 
       .site-footer__social {
@@ -1318,6 +1365,7 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
+        animation: none !important;
         transform: none;
         transition: none;
       }
@@ -1618,12 +1666,21 @@
         <div class="contact__layout">
           <div class="contact__details reveal">
             <p class="contact__intro">Ready for a little time to yourself? Call us or send a booking request and we'll be happy to help.</p>
-            <a class="button contact__call" href="tel:+254185035310">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.2 3.8 4.5 5.1c-.8.4-1.2 1.3-.9 2.2 1.8 5.8 6.3 10.3 12.1 12.1.9.3 1.8-.1 2.2-.9l1.3-2.7-4.1-2-1.5 2a14 14 0 0 1-5.4-5.4l2-1.5-2-4.1Z"/>
-              </svg>
-              Call Now: 0185035310
-            </a>
+            <div class="contact__actions">
+              <a class="button contact__call" href="tel:+254185035310">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7.2 3.8 4.5 5.1c-.8.4-1.2 1.3-.9 2.2 1.8 5.8 6.3 10.3 12.1 12.1.9.3 1.8-.1 2.2-.9l1.3-2.7-4.1-2-1.5 2a14 14 0 0 1-5.4-5.4l2-1.5-2-4.1Z"/>
+                </svg>
+                Call Now: 0185035310
+              </a>
+              <a class="button contact__whatsapp" href="https://wa.me/254185035310?text=Hello%20Balsam%20Wellness%20%26%20Spa%2C%20I%20would%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+                <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 3.5a12.5 12.5 0 0 0-10.7 18.9L4 28l5.8-1.5A12.5 12.5 0 1 0 16 3.5Z"/>
+                  <path d="M11.2 9.4c-.5 0-1 .4-1.2.9-.3.7-.5 1.8.2 3.2 1.1 2.4 3.9 5.2 6.3 6.3 1.4.7 2.5.5 3.2.2.5-.2.9-.7.9-1.2v-1.3l-3.1-1.4-1.1 1.3a10.7 10.7 0 0 1-3.8-3.8l1.3-1.1-1.4-3.1h-1.3Z"/>
+                </svg>
+                WhatsApp
+              </a>
+            </div>
             <dl class="contact__info">
               <div class="contact__info-item">
                 <dt>Location</dt>
@@ -1672,7 +1729,13 @@
                 <input id="booking-time" name="time" type="time" required>
               </div>
             </div>
-            <button class="button booking-form__submit" type="submit">Continue on WhatsApp</button>
+            <button class="button booking-form__submit" type="submit">
+              <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 3.5a12.5 12.5 0 0 0-10.7 18.9L4 28l5.8-1.5A12.5 12.5 0 1 0 16 3.5Z"/>
+                <path d="M11.2 9.4c-.5 0-1 .4-1.2.9-.3.7-.5 1.8.2 3.2 1.1 2.4 3.9 5.2 6.3 6.3 1.4.7 2.5.5 3.2.2.5-.2.9-.7.9-1.2v-1.3l-3.1-1.4-1.1 1.3a10.7 10.7 0 0 1-3.8-3.8l1.3-1.1-1.4-3.1h-1.3Z"/>
+              </svg>
+              Continue on WhatsApp
+            </button>
           </form>
         </div>
       </div>
@@ -1725,15 +1788,21 @@
               <path d="M14 4c.4 2.5 2 4.2 4.5 4.6"/>
             </svg>
           </a>
+          <a class="site-footer__social" href="https://wa.me/254185035310?text=Hello%20Balsam%20Wellness%20%26%20Spa%2C%20I%20would%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+            <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3.5a12.5 12.5 0 0 0-10.7 18.9L4 28l5.8-1.5A12.5 12.5 0 1 0 16 3.5Z"/>
+              <path d="M11.2 9.4c-.5 0-1 .4-1.2.9-.3.7-.5 1.8.2 3.2 1.1 2.4 3.9 5.2 6.3 6.3 1.4.7 2.5.5 3.2.2.5-.2.9-.7.9-1.2v-1.3l-3.1-1.4-1.1 1.3a10.7 10.7 0 0 1-3.8-3.8l1.3-1.1-1.4-3.1h-1.3Z"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
     <p class="site-footer__bottom reveal">&copy; <span id="copyright-year"></span> Balsam Wellness &amp; Spa. All rights reserved.</p>
   </footer>
-  <a class="whatsapp-float" href="https://wa.me/254185035310?text=Hello%20Balsam%20Wellness%20%26%20Spa%2C%20I%27d%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat with Balsam Wellness & Spa on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.2 11.7a8.1 8.1 0 0 1-12 7.1L3 20l1.3-5a8.1 8.1 0 1 1 15.9-3.3Z"/>
-      <path d="M8.2 7.8c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.7c-.2.2-.1.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .3-.1.8-.5 1.1-.4.4-1.1.7-1.8.6-.7-.1-1.7-.4-2.8-1.2-1.3-.9-2.2-2-2.7-2.9-.5-.9-.5-1.7-.3-2.3.2-.5.5-.8.8-.9Z"/>
+  <a class="whatsapp-float" href="https://wa.me/254185035310?text=Hello%20Balsam%20Wellness%20%26%20Spa%2C%20I%20would%20like%20to%20book%20a%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3.5a12.5 12.5 0 0 0-10.7 18.9L4 28l5.8-1.5A12.5 12.5 0 1 0 16 3.5Z"/>
+      <path d="M11.2 9.4c-.5 0-1 .4-1.2.9-.3.7-.5 1.8.2 3.2 1.1 2.4 3.9 5.2 6.3 6.3 1.4.7 2.5.5 3.2.2.5-.2.9-.7.9-1.2v-1.3l-3.1-1.4-1.1 1.3a10.7 10.7 0 0 1-3.8-3.8l1.3-1.1-1.4-3.1h-1.3Z"/>
     </svg>
   </a>
   <div class="mobile-call-bar">
