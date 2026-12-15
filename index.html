@@ -421,10 +421,34 @@
       transition-delay: 200ms;
     }
 
+    .motion-ready .price-item:nth-child(1) { transition-delay: 0ms; }
+    .motion-ready .price-item:nth-child(2) { transition-delay: 90ms; }
+    .motion-ready .price-item:nth-child(3) { transition-delay: 180ms; }
+    .motion-ready .price-item:nth-child(4) { transition-delay: 270ms; }
+    .motion-ready .price-group:nth-child(2) .price-item:nth-child(1) { transition-delay: 360ms; }
+    .motion-ready .price-group:nth-child(2) .price-item:nth-child(2) { transition-delay: 450ms; }
+
     .prices {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       padding: var(--section-space) var(--page-gutter);
-      background: var(--color-background);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgb(111 22 28 / 42%), transparent 58%),
+        var(--color-background);
       color: var(--color-text-soft);
+    }
+
+    .prices__leaf-art {
+      position: absolute;
+      z-index: -1;
+      top: 16%;
+      right: -3rem;
+      width: clamp(10rem, 24vw, 22rem);
+      height: auto;
+      color: var(--color-accent);
+      opacity: 0.055;
+      pointer-events: none;
     }
 
     .prices__inner {
@@ -433,16 +457,16 @@
     }
 
     .prices__heading {
-      margin-bottom: 2.5rem;
+      margin-bottom: clamp(2.5rem, 6vw, 4rem);
       text-align: center;
     }
 
     .prices__eyebrow {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.8rem;
       color: var(--color-accent);
       font-size: 0.67rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
     }
 
@@ -450,98 +474,228 @@
       margin: 0;
       color: var(--color-text-soft);
       font-family: var(--font-heading);
-      font-size: clamp(2.4rem, 7vw, 4.25rem);
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 1.12;
+      text-wrap: balance;
     }
 
-    .prices__divider {
-      width: 3.5rem;
-      height: 1px;
-      margin: 1.5rem auto 0;
-      background: var(--color-accent);
-    }
-
-    .prices__layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+    .prices__ornament {
+      display: flex;
+      width: min(12rem, 48vw);
       align-items: center;
-      gap: 2rem;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.35rem auto 0;
+      color: var(--color-accent);
+    }
+
+    .prices__ornament::before,
+    .prices__ornament::after {
+      height: 1px;
+      flex: 1;
+      background: rgb(198 240 60 / 68%);
+      content: "";
+    }
+
+    .prices__ornament svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.4;
+    }
+
+    .prices__subtitle {
+      margin: 1rem 0 0;
+      color: rgb(255 243 224 / 76%);
+      font-size: clamp(0.9rem, 0.86rem + 0.12vw, 1rem);
+      line-height: 1.65;
     }
 
     .price-card {
-      padding: clamp(1.5rem, 5vw, 3.25rem);
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      border: 1px solid rgb(198 240 60 / 65%);
       border-radius: 1.25rem;
-      background: #FBEBD3;
-      color: var(--color-background-deep);
-      box-shadow: 0 1.5rem 4rem rgb(35 0 4 / 20%);
+      background:
+        radial-gradient(ellipse at 82% 18%, rgb(113 28 34 / 34%), transparent 45%),
+        linear-gradient(145deg, #4B080D, #3A0509 72%);
+      box-shadow: inset 0 1px 1.5rem rgb(255 243 224 / 3%), 0 1.5rem 4rem rgb(25 0 3 / 28%);
     }
 
-    .price-card__heading {
+    .price-card__leaf-art {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: min(42%, 15rem);
+      height: auto;
+      color: var(--color-accent);
+      opacity: 0.09;
+      pointer-events: none;
+    }
+
+    .price-groups {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .price-group__heading {
       margin: 0;
-      color: var(--color-background);
+      color: var(--color-text-soft);
       font-family: var(--font-heading);
-      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
       font-weight: 500;
     }
 
-    .price-card__currency {
-      margin: 0.45rem 0 0;
-      color: rgb(58 5 9 / 68%);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .price-group__rule {
+      width: 2.25rem;
+      height: 1px;
+      margin-top: 0.65rem;
+      background: var(--color-accent);
     }
 
     .price-list {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
-      margin: 1.75rem 0 0;
+      margin: 1rem 0 0;
     }
 
     .price-item {
       display: grid;
-      grid-template-columns: 1.25rem minmax(0, 1fr) max-content;
+      grid-template-columns: 1rem minmax(0, max-content) minmax(0.75rem, 1fr) max-content;
       align-items: center;
-      gap: 0.7rem;
-      padding: 1rem 0;
-      border-top: 1px solid rgb(58 5 9 / 14%);
+      gap: clamp(0.35rem, 1vw, 0.75rem);
+      min-height: 3.75rem;
+      padding: 0.65rem 0.4rem;
+      border-bottom: 1px solid rgb(255 243 224 / 9%);
+      border-radius: 0.45rem;
+      transition: background-color 200ms ease, box-shadow 200ms ease;
     }
 
-    .price-item__check {
-      width: 1.15rem;
-      height: 1.15rem;
-      color: var(--color-background);
+    .price-item:last-child {
+      border-bottom-color: transparent;
+    }
+
+    .price-item__icon {
+      width: 1rem;
+      height: 1rem;
+      color: var(--color-accent);
+      transition: transform 200ms ease;
+    }
+
+    .price-item__details {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
     }
 
     .price-item__name {
-      font-size: clamp(0.82rem, 0.78rem + 0.12vw, 0.9rem);
+      color: var(--color-text-soft);
+      font-size: clamp(0.76rem, 0.72rem + 0.18vw, 0.9rem);
       font-weight: 500;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+
+    .price-item__leader {
+      align-self: center;
+      min-width: 0.75rem;
+      border-bottom: 1px dotted rgb(198 240 60 / 42%);
     }
 
     .price-item__amount {
-      color: var(--color-background);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      margin: 0;
+      color: var(--color-accent);
       font-family: var(--font-heading);
-      font-size: clamp(1rem, 0.96rem + 0.12vw, 1.125rem);
+      font-size: clamp(1rem, 0.95rem + 0.24vw, 1.2rem);
       font-weight: 600;
       white-space: nowrap;
     }
 
-    .price-art {
-      display: grid;
-      min-height: 18rem;
-      place-items: center;
+    .price-item__currency {
+      color: rgb(198 240 60 / 76%);
+      font-family: var(--font-body);
+      font-size: 0.57rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
     }
 
-    .price-art svg {
+    .price-item__badge {
+      padding: 0.15rem 0.45rem;
+      border: 1px solid rgb(198 240 60 / 38%);
+      border-radius: 999px;
+      color: var(--color-accent);
+      font-family: var(--font-body);
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .price-card__art {
+      position: absolute;
+      z-index: 0;
+      right: -1.1rem;
+      bottom: -2.3rem;
+      width: clamp(8.5rem, 24vw, 13rem);
+      height: auto;
+      pointer-events: none;
+    }
+
+    .prices__footer {
+      display: grid;
+      justify-items: center;
+      gap: 0.8rem;
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    .prices__book {
+      min-height: 3rem;
+      padding-inline: 1.75rem;
+    }
+
+    .prices__note {
+      margin: 0;
+      color: rgb(255 243 224 / 68%);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+    }
+
+    .price-card__art svg {
       display: block;
-      width: min(100%, 22rem);
+      width: 100%;
       height: auto;
       overflow: visible;
+    }
+
+    .prices__footer .button {
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .price-item:focus-within {
+      background: rgb(198 240 60 / 7%);
+    }
+
+    @media (max-width: 767.98px) {
+      .price-card {
+        padding-bottom: clamp(8rem, 32vw, 9.5rem);
+      }
     }
 
     .why-us {
@@ -1144,13 +1298,9 @@
         gap: 2.75rem clamp(2rem, 5vw, 4rem);
       }
 
-      .price-list {
+      .price-groups {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: clamp(1.25rem, 3vw, 2.5rem);
-      }
-
-      .price-item:nth-child(-n + 2) {
-        border-top: 0;
+        gap: clamp(1.5rem, 4vw, 3.5rem);
       }
 
       .booking-form__datetime {
@@ -1208,19 +1358,6 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(1.5rem, 4vw, 3.5rem);
         margin-top: 4rem;
-      }
-
-      .prices__heading {
-        margin-bottom: 3.5rem;
-      }
-
-      .prices__layout {
-        grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 0.8fr);
-        gap: clamp(2rem, 5vw, 4rem);
-      }
-
-      .price-art {
-        min-height: 26rem;
       }
 
       .why-us__grid {
@@ -1331,6 +1468,15 @@
         transform: translateY(-2px);
       }
 
+      .price-item:hover {
+        background: rgb(198 240 60 / 7%);
+        box-shadow: 0 0 1.25rem rgb(198 240 60 / 8%);
+      }
+
+      .price-item:hover .price-item__icon {
+        transform: translateX(3px);
+      }
+
       .contact__whatsapp {
         transition: filter 180ms ease, transform 180ms ease;
       }
@@ -1366,12 +1512,13 @@
       *::after {
         scroll-behavior: auto !important;
         animation: none !important;
-        transform: none;
-        transition: none;
+        transform: none !important;
+        transition: none !important;
       }
 
       .motion-ready .reveal {
         opacity: 1;
+        transform: none !important;
       }
     }
   </style>
@@ -1464,64 +1611,77 @@
       </div>
     </section>
     <section class="prices" id="prices" aria-labelledby="prices-title">
+      <svg class="prices__leaf-art" viewBox="0 0 240 300" fill="none" aria-hidden="true">
+        <path d="M225 16C135 44 66 115 24 281M191 49c-41-6-67 8-77 42 39 5 66-9 77-42Zm-43 50c-39-2-63 14-70 48 38 1 61-15 70-48Zm-40 54c-37 5-57 24-58 58 36-6 55-25 58-58Zm-37 57c-32 10-46 31-40 61 31-11 45-32 40-61Zm96-164c4-37 23-58 58-61 0 36-20 56-58 61Zm-44 53c7-36 29-54 64-53-4 36-26 54-64 53Zm-43 56c10-34 34-48 68-43-8 35-31 50-68 43Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div class="prices__inner">
         <header class="prices__heading">
-          <p class="prices__eyebrow reveal">A little luxury, just for you</p>
-          <h2 class="prices__title reveal" id="prices-title">Our Prices</h2>
-          <div class="prices__divider reveal" aria-hidden="true"></div>
-        </header>
-        <div class="prices__layout">
-          <div class="price-card reveal">
-            <h3 class="price-card__heading">Treat yourself</h3>
-            <p class="price-card__currency">All prices in KES</p>
-            <dl class="price-list">
-              <div class="price-item">
-                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <dt class="price-item__name">Swedish Massage</dt>
-                <dd class="price-item__amount"><data value="2500">2,500</data></dd>
-              </div>
-              <div class="price-item">
-                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <dt class="price-item__name">Deep Tissue</dt>
-                <dd class="price-item__amount"><data value="3000">3,000</data></dd>
-              </div>
-              <div class="price-item">
-                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <dt class="price-item__name">Body Scrub</dt>
-                <dd class="price-item__amount"><data value="3000">3,000</data></dd>
-              </div>
-              <div class="price-item">
-                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <dt class="price-item__name">Four Hands Massage</dt>
-                <dd class="price-item__amount"><data value="5000">5,000</data></dd>
-              </div>
-              <div class="price-item">
-                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <dt class="price-item__name">Nuru Massage</dt>
-                <dd class="price-item__amount"><data value="5000">5,000</data></dd>
-              </div>
-              <div class="price-item">
-                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <dt class="price-item__name">Swedish + Scrub</dt>
-                <dd class="price-item__amount"><data value="5000">5,000</data></dd>
-              </div>
-            </dl>
+          <p class="prices__eyebrow reveal">Our Pricing</p>
+          <h2 class="prices__title reveal" id="prices-title">Treatments &amp; Prices</h2>
+          <div class="prices__ornament reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 19c-4.4 0-7.5-2.2-7.5-5.3 0-2.3 2-4.1 4.7-4.1 1.4 0 2.4.6 2.8 1.7.4-1.1 1.4-1.7 2.8-1.7 2.7 0 4.7 1.8 4.7 4.1C19.5 16.8 16.4 19 12 19Z"/>
+              <path d="M12 11.3c-1.4-3-1.1-5.6 0-7.3 1.1 1.7 1.4 4.3 0 7.3ZM8.7 10.1C6.4 8.3 5.6 6.1 6 4.4c1.7.7 3.2 2.4 3.8 5.2Zm6.6 0c2.3-1.8 3.1-4 2.7-5.7-1.7.7-3.2 2.4-3.8 5.2ZM6.2 20.5h11.6"/>
+            </svg>
           </div>
-          <div class="price-art reveal">
-            <svg viewBox="0 0 360 390" role="img" aria-labelledby="price-art-title">
-              <title id="price-art-title">A frangipani flower resting beside smooth black spa stones</title>
+          <p class="prices__subtitle reveal">Simple, honest pricing for every treatment.</p>
+        </header>
+        <div class="price-card">
+          <svg class="price-card__leaf-art" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+            <path d="M10 210C46 142 91 80 165 12M36 164c-3-27 7-44 30-51 5 25-5 43-30 51Zm37-55c0-27 13-42 37-45 0 25-12 40-37 45Zm39-50c5-25 21-37 45-36-5 24-20 36-45 36Zm-63 67c26-3 43 7 50 31-25 5-42-5-50-31Zm36-56c26-3 43 7 50 31-25 5-42-5-50-31Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="price-groups">
+            <section class="price-group" aria-labelledby="massage-prices-title">
+              <h3 class="price-group__heading" id="massage-prices-title">Massage</h3>
+              <div class="price-group__rule" aria-hidden="true"></div>
+              <dl class="price-list">
+                <div class="price-item reveal">
+                  <svg class="price-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17c-3.2 0-5.5-1.6-5.5-3.9 0-1.7 1.5-3 3.5-3 1 0 1.7.4 2 1.2.3-.8 1-1.2 2-1.2 2 0 3.5 1.3 3.5 3 0 2.3-2.3 3.9-5.5 3.9ZM10 10.7C9 8.5 9.2 6.6 10 5.3c.8 1.3 1 3.2 0 5.4ZM7.6 9.8C5.9 8.5 5.3 6.9 5.6 5.7c1.2.5 2.3 1.8 2.8 3.9Zm4.8 0c1.7-1.3 2.3-2.9 2-4.1-1.2.5-2.3 1.8-2.8 3.9ZM5 18.5h10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg>
+                  <dt class="price-item__details"><span class="price-item__name">Swedish Massage</span></dt>
+                  <span class="price-item__leader" aria-hidden="true"></span>
+                  <dd class="price-item__amount"><span class="price-item__currency">KES</span><data value="2500">2,500</data></dd>
+                </div>
+                <div class="price-item reveal">
+                  <svg class="price-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17c-3.2 0-5.5-1.6-5.5-3.9 0-1.7 1.5-3 3.5-3 1 0 1.7.4 2 1.2.3-.8 1-1.2 2-1.2 2 0 3.5 1.3 3.5 3 0 2.3-2.3 3.9-5.5 3.9ZM10 10.7C9 8.5 9.2 6.6 10 5.3c.8 1.3 1 3.2 0 5.4ZM7.6 9.8C5.9 8.5 5.3 6.9 5.6 5.7c1.2.5 2.3 1.8 2.8 3.9Zm4.8 0c1.7-1.3 2.3-2.9 2-4.1-1.2.5-2.3 1.8-2.8 3.9ZM5 18.5h10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg>
+                  <dt class="price-item__details"><span class="price-item__name">Deep Tissue</span></dt>
+                  <span class="price-item__leader" aria-hidden="true"></span>
+                  <dd class="price-item__amount"><span class="price-item__currency">KES</span><data value="3000">3,000</data></dd>
+                </div>
+                <div class="price-item reveal">
+                  <svg class="price-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17c-3.2 0-5.5-1.6-5.5-3.9 0-1.7 1.5-3 3.5-3 1 0 1.7.4 2 1.2.3-.8 1-1.2 2-1.2 2 0 3.5 1.3 3.5 3 0 2.3-2.3 3.9-5.5 3.9ZM10 10.7C9 8.5 9.2 6.6 10 5.3c.8 1.3 1 3.2 0 5.4ZM7.6 9.8C5.9 8.5 5.3 6.9 5.6 5.7c1.2.5 2.3 1.8 2.8 3.9Zm4.8 0c1.7-1.3 2.3-2.9 2-4.1-1.2.5-2.3 1.8-2.8 3.9ZM5 18.5h10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg>
+                  <dt class="price-item__details"><span class="price-item__name">Four Hands Massage</span></dt>
+                  <span class="price-item__leader" aria-hidden="true"></span>
+                  <dd class="price-item__amount"><span class="price-item__currency">KES</span><data value="5000">5,000</data></dd>
+                </div>
+                <div class="price-item reveal">
+                  <svg class="price-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17c-3.2 0-5.5-1.6-5.5-3.9 0-1.7 1.5-3 3.5-3 1 0 1.7.4 2 1.2.3-.8 1-1.2 2-1.2 2 0 3.5 1.3 3.5 3 0 2.3-2.3 3.9-5.5 3.9ZM10 10.7C9 8.5 9.2 6.6 10 5.3c.8 1.3 1 3.2 0 5.4ZM7.6 9.8C5.9 8.5 5.3 6.9 5.6 5.7c1.2.5 2.3 1.8 2.8 3.9Zm4.8 0c1.7-1.3 2.3-2.9 2-4.1-1.2.5-2.3 1.8-2.8 3.9ZM5 18.5h10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg>
+                  <dt class="price-item__details"><span class="price-item__name">Nuru Massage</span></dt>
+                  <span class="price-item__leader" aria-hidden="true"></span>
+                  <dd class="price-item__amount"><span class="price-item__currency">KES</span><data value="5000">5,000</data></dd>
+                </div>
+              </dl>
+            </section>
+            <section class="price-group" aria-labelledby="body-care-prices-title">
+              <h3 class="price-group__heading" id="body-care-prices-title">Body Care</h3>
+              <div class="price-group__rule" aria-hidden="true"></div>
+              <dl class="price-list">
+                <div class="price-item reveal">
+                  <svg class="price-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17c-3.2 0-5.5-1.6-5.5-3.9 0-1.7 1.5-3 3.5-3 1 0 1.7.4 2 1.2.3-.8 1-1.2 2-1.2 2 0 3.5 1.3 3.5 3 0 2.3-2.3 3.9-5.5 3.9ZM10 10.7C9 8.5 9.2 6.6 10 5.3c.8 1.3 1 3.2 0 5.4ZM7.6 9.8C5.9 8.5 5.3 6.9 5.6 5.7c1.2.5 2.3 1.8 2.8 3.9Zm4.8 0c1.7-1.3 2.3-2.9 2-4.1-1.2.5-2.3 1.8-2.8 3.9ZM5 18.5h10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg>
+                  <dt class="price-item__details"><span class="price-item__name">Body Scrub</span></dt>
+                  <span class="price-item__leader" aria-hidden="true"></span>
+                  <dd class="price-item__amount"><span class="price-item__currency">KES</span><data value="3000">3,000</data></dd>
+                </div>
+                <div class="price-item reveal">
+                  <svg class="price-item__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17c-3.2 0-5.5-1.6-5.5-3.9 0-1.7 1.5-3 3.5-3 1 0 1.7.4 2 1.2.3-.8 1-1.2 2-1.2 2 0 3.5 1.3 3.5 3 0 2.3-2.3 3.9-5.5 3.9ZM10 10.7C9 8.5 9.2 6.6 10 5.3c.8 1.3 1 3.2 0 5.4ZM7.6 9.8C5.9 8.5 5.3 6.9 5.6 5.7c1.2.5 2.3 1.8 2.8 3.9Zm4.8 0c1.7-1.3 2.3-2.9 2-4.1-1.2.5-2.3 1.8-2.8 3.9ZM5 18.5h10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"/></svg>
+                  <dt class="price-item__details"><span class="price-item__name">Swedish + Scrub</span><span class="price-item__badge">Best Value</span></dt>
+                  <span class="price-item__leader" aria-hidden="true"></span>
+                  <dd class="price-item__amount"><span class="price-item__currency">KES</span><data value="5000">5,000</data></dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+          <div class="price-card__art" aria-hidden="true">
+            <svg class="price-art" viewBox="0 0 360 390">
               <defs>
                 <linearGradient id="stone-shade" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#48413F"/>
@@ -1564,6 +1724,10 @@
               </g>
             </svg>
           </div>
+        </div>
+        <div class="prices__footer reveal">
+          <a class="button prices__book" href="#booking-form">Book a Treatment</a>
+          <p class="prices__note">Prices in Kenyan Shillings (KES).</p>
         </div>
       </div>
     </section>
@@ -1866,7 +2030,7 @@
         document.body.classList.toggle("has-visible-action-target", visibleActionTargets.size > 0);
       });
 
-      document.querySelectorAll("#booking-form, .site-footer").forEach((target) => {
+      document.querySelectorAll("#prices, #booking-form, .site-footer").forEach((target) => {
         actionVisibilityObserver.observe(target);
       });
     }
