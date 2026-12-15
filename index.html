@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5A0A0F">
+  <meta name="description" content="Balsam Wellness & Spa — Relax • Rejuvenate • Renew">
+  <title>Balsam Wellness &amp; Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --color-background: #5A0A0F;
+      --color-background-deep: #3A0509;
+      --color-accent: #C6F03C;
+      --color-text: #FFFFFF;
+      --color-text-soft: #FFF3E0;
+      --color-glass: rgb(58 5 9 / 88%);
+
+      --font-heading: "Playfair Display", Georgia, serif;
+      --font-body: "Montserrat", Arial, sans-serif;
+
+      --page-gutter: clamp(1.25rem, 6vw, 5rem);
+      --content-width: 80rem;
+      --nav-height: 5rem;
+      --section-space: clamp(4rem, 8vw, 7rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main section[id] {
+      scroll-margin-top: calc(var(--nav-height) + 1rem);
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: var(--color-glass);
+      border-bottom: 1px solid rgb(255 243 224 / 10%);
+      backdrop-filter: blur(1rem);
+    }
+
+    .navbar {
+      position: relative;
+      display: flex;
+      width: min(100%, calc(var(--content-width) + var(--page-gutter) * 2));
+      min-height: var(--nav-height);
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-inline: auto;
+      padding: 0 var(--page-gutter);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .wordmark__leaf {
+      width: 2rem;
+      height: 2rem;
+      color: var(--color-accent);
+    }
+
+    .wordmark__text {
+      display: grid;
+      gap: 0.05rem;
+    }
+
+    .wordmark__name {
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .wordmark__descriptor {
+      color: rgb(255 243 224 / 72%);
+      font-size: 0.52rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-toggle {
+      display: inline-grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      flex: 0 0 auto;
+      place-content: center;
+      gap: 0.3rem;
+      border: 1px solid rgb(255 243 224 / 25%);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 1rem;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: calc(100% - 1px);
+      right: 0;
+      left: 0;
+      display: none;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.75rem var(--page-gutter) 1.25rem;
+      border-bottom: 1px solid rgb(255 243 224 / 10%);
+      background: var(--color-background-deep);
+    }
+
+    .site-nav.is-open {
+      display: flex;
+    }
+
+    .site-nav__link {
+      padding: 0.8rem 0;
+      color: var(--color-text-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: color 180ms ease;
+    }
+
+    .site-nav__link:hover,
+    .site-nav__link:focus-visible {
+      color: var(--color-accent);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 2.9rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.25rem;
+      border: 1px solid var(--color-accent);
+      border-radius: 999px;
+      background: var(--color-accent);
+      color: var(--color-background-deep);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: transparent;
+      color: var(--color-accent);
+    }
+
+    .button--nav {
+      min-height: 2.55rem;
+      padding: 0.65rem 1rem;
+      font-size: 0.67rem;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(48rem, max(36rem, calc(100svh - var(--nav-height))));
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 5rem var(--page-gutter) 7rem;
+      background: var(--color-background-deep);
+    }
+
+    .hero__image,
+    .hero__overlay {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero__image {
+      object-fit: cover;
+      object-position: 58% center;
+    }
+
+    .hero__overlay {
+      background:
+        linear-gradient(90deg, rgb(58 5 9 / 88%) 0%, rgb(58 5 9 / 70%) 48%, rgb(58 5 9 / 25%) 100%),
+        linear-gradient(0deg, rgb(58 5 9 / 35%) 0%, transparent 55%);
+    }
+
+    .hero__content {
+      width: min(100%, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .hero__eyebrow {
+      margin: 0 0 1rem;
+      color: var(--color-accent);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero__title {
+      max-width: 12ch;
+      margin: 0;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: clamp(3.2rem, 13vw, 6.8rem);
+      font-weight: 500;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .hero__description {
+      margin: 1.25rem 0 0;
+      color: rgb(255 243 224 / 86%);
+      font-size: clamp(0.9rem, 2.3vw, 1.05rem);
+      line-height: 1.8;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .button--outline {
+      border-color: rgb(255 243 224 / 65%);
+      background: rgb(58 5 9 / 20%);
+      color: var(--color-text-soft);
+    }
+
+    .button--outline:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .hero__wave {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: clamp(3.5rem, 10vw, 7.5rem);
+      color: var(--color-accent);
+    }
+
+    .hero__wave path {
+      fill: currentColor;
+    }
+
+    .services {
+      padding: var(--section-space) var(--page-gutter);
+      background: var(--color-background-deep);
+      color: var(--color-text-soft);
+      text-align: center;
+    }
+
+    .services__inner {
+      width: min(100%, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .services__eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--color-accent);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .services__title {
+      margin: 0;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 7vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .services__divider {
+      width: 3.5rem;
+      height: 1px;
+      margin: 1.5rem auto 0;
+      background: var(--color-accent);
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.75rem;
+      margin-top: 3.5rem;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 240ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-0.45rem);
+    }
+
+    .service-card__icon {
+      display: grid;
+      width: 5.25rem;
+      height: 5.25rem;
+      place-items: center;
+      border: 1px solid var(--color-accent);
+      border-radius: 50%;
+      color: var(--color-accent);
+    }
+
+    .service-card__icon svg {
+      width: 2.1rem;
+      height: 2.1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.35;
+    }
+
+    .service-card__title {
+      margin: 1.25rem 0 0;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 500;
+    }
+
+    .service-card__description {
+      max-width: 17rem;
+      margin: 0.55rem 0 0;
+      color: rgb(255 243 224 / 76%);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .motion-ready .reveal {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .motion-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .motion-ready .service-card.is-visible:hover {
+      transform: translateY(-0.45rem);
+    }
+
+    .motion-ready .service-card:nth-child(2) {
+      transition-delay: 100ms;
+    }
+
+    .motion-ready .service-card:nth-child(3) {
+      transition-delay: 200ms;
+    }
+
+    .prices {
+      padding: var(--section-space) var(--page-gutter);
+      background: var(--color-background);
+      color: var(--color-text-soft);
+    }
+
+    .prices__inner {
+      width: min(100%, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .prices__heading {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .prices__eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--color-accent);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .prices__title {
+      margin: 0;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 7vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .prices__divider {
+      width: 3.5rem;
+      height: 1px;
+      margin: 1.5rem auto 0;
+      background: var(--color-accent);
+    }
+
+    .prices__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .price-card {
+      padding: clamp(1.5rem, 5vw, 3.25rem);
+      border-radius: 1.25rem;
+      background: #FBEBD3;
+      color: var(--color-background-deep);
+      box-shadow: 0 1.5rem 4rem rgb(35 0 4 / 20%);
+    }
+
+    .price-card__heading {
+      margin: 0;
+      color: var(--color-background);
+      font-family: var(--font-heading);
+      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      font-weight: 500;
+    }
+
+    .price-card__currency {
+      margin: 0.45rem 0 0;
+      color: rgb(58 5 9 / 68%);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .price-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin: 1.75rem 0 0;
+    }
+
+    .price-item {
+      display: grid;
+      grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgb(58 5 9 / 14%);
+    }
+
+    .price-item__check {
+      width: 1.15rem;
+      height: 1.15rem;
+      color: var(--color-background);
+    }
+
+    .price-item__name {
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .price-item__amount {
+      color: var(--color-background);
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .price-art {
+      display: grid;
+      min-height: 18rem;
+      place-items: center;
+    }
+
+    .price-art svg {
+      display: block;
+      width: min(100%, 22rem);
+      height: auto;
+      overflow: visible;
+    }
+
+    .why-us {
+      padding: var(--section-space) var(--page-gutter);
+      background: var(--color-background-deep);
+      color: var(--color-text-soft);
+    }
+
+    .why-us__inner,
+    .gallery__inner {
+      width: min(100%, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .why-us__heading,
+    .gallery__heading {
+      text-align: center;
+    }
+
+    .why-us__eyebrow,
+    .gallery__eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--color-accent);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .why-us__title,
+    .gallery__title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 7vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .why-us__divider,
+    .gallery__divider {
+      width: 3.5rem;
+      height: 1px;
+      margin: 1.5rem auto 0;
+      background: var(--color-accent);
+    }
+
+    .why-us__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      margin: 3.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .why-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .why-point__icon {
+      display: grid;
+      width: 3.25rem;
+      height: 3.25rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgb(198 240 60 / 65%);
+      border-radius: 50%;
+      color: var(--color-accent);
+    }
+
+    .why-point__icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.4;
+    }
+
+    .why-point__title {
+      margin: 0.15rem 0 0;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .why-point__description {
+      margin: 0.4rem 0 0;
+      color: rgb(255 243 224 / 72%);
+      font-size: 0.76rem;
+      line-height: 1.7;
+    }
+
+    .gallery {
+      padding: var(--section-space) var(--page-gutter);
+      background: #FBEBD3;
+      color: var(--color-background-deep);
+    }
+
+    .gallery__eyebrow {
+      color: var(--color-background);
+    }
+
+    .gallery__title {
+      color: var(--color-background-deep);
+    }
+
+    .gallery__divider {
+      background: var(--color-background);
+    }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .gallery__item {
+      position: relative;
+      min-height: 8rem;
+      aspect-ratio: 1 / 1;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: #E8D8C1;
+      box-shadow: 0 0.75rem 1.75rem rgb(58 5 9 / 10%);
+    }
+
+    .gallery__item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .gallery__item:hover img,
+    .gallery__item:focus-within img {
+      transform: scale(1.07);
+    }
+
+    .gallery__item--wide {
+      grid-column: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .contact {
+      padding: var(--section-space) var(--page-gutter);
+      background: var(--color-background-deep);
+      color: var(--color-text-soft);
+    }
+
+    .contact__inner {
+      width: min(100%, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .contact__heading {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .contact__eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--color-accent);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .contact__title {
+      margin: 0;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 7vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .contact__divider {
+      width: 3.5rem;
+      height: 1px;
+      margin: 1.5rem auto 0;
+      background: var(--color-accent);
+    }
+
+    .contact__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .contact__details {
+      display: grid;
+      gap: 1.5rem;
+      align-content: start;
+    }
+
+    .contact__intro {
+      max-width: 32rem;
+      margin: 0;
+      color: rgb(255 243 224 / 78%);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .contact__call {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 3.5rem;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.6rem;
+      font-size: 0.84rem;
+    }
+
+    .contact__call svg,
+    .whatsapp-float svg,
+    .mobile-call-bar svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .contact__info {
+      display: grid;
+      gap: 1.25rem;
+      margin: 0.5rem 0 0;
+    }
+
+    .contact__info-item {
+      padding-top: 1rem;
+      border-top: 1px solid rgb(255 243 224 / 16%);
+    }
+
+    .contact__info-item dt {
+      color: var(--color-accent);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .contact__info-item dd {
+      margin: 0.45rem 0 0;
+      color: rgb(255 243 224 / 80%);
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 1.1rem;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      border: 1px solid rgb(255 243 224 / 12%);
+      border-radius: 1.1rem;
+      background: rgb(255 243 224 / 5%);
+    }
+
+    .booking-form__title {
+      margin: 0 0 0.35rem;
+      color: var(--color-text-soft);
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 500;
+    }
+
+    .booking-form__hint {
+      margin: 0;
+      color: rgb(255 243 224 / 68%);
+      font-size: 0.74rem;
+      line-height: 1.6;
+    }
+
+    .booking-form__field {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .booking-form__field label {
+      color: var(--color-text-soft);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .booking-form__field input,
+    .booking-form__field select {
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid rgb(255 243 224 / 22%);
+      border-radius: 0.45rem;
+      background: var(--color-background-deep);
+      color: var(--color-text-soft);
+      font: inherit;
+      font-size: 0.78rem;
+    }
+
+    .booking-form__field input::placeholder {
+      color: rgb(255 243 224 / 70%);
+    }
+
+    .booking-form__field input:focus,
+    .booking-form__field select:focus {
+      border-color: var(--color-accent);
+      outline: 2px solid rgb(198 240 60 / 28%);
+      outline-offset: 1px;
+    }
+
+    .booking-form__datetime {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+
+    .booking-form__submit {
+      width: 100%;
+      margin-top: 0.35rem;
+      cursor: pointer;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      z-index: 20;
+      right: 1rem;
+      bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 50%;
+      background: #25D366;
+      color: #FFFFFF;
+      box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 24%);
+      transition: transform 180ms ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+    }
+
+    .whatsapp-float svg {
+      width: 1.65rem;
+      height: 1.65rem;
+      stroke-width: 1.5;
+    }
+
+    .mobile-call-bar {
+      position: fixed;
+      z-index: 19;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0.75rem var(--page-gutter) calc(0.75rem + env(safe-area-inset-bottom));
+      border-top: 1px solid rgb(255 243 224 / 12%);
+      background: var(--color-glass);
+      backdrop-filter: blur(1rem);
+    }
+
+    .mobile-call-bar .button {
+      width: min(100%, 30rem);
+      gap: 0.6rem;
+    }
+
+    .site-footer {
+      padding: 3rem var(--page-gutter) calc(2rem + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--color-accent);
+      background: var(--color-background);
+      color: var(--color-text-soft);
+    }
+
+    .site-footer__inner {
+      display: grid;
+      width: min(100%, var(--content-width));
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      margin-inline: auto;
+    }
+
+    .site-footer__brand {
+      display: grid;
+      justify-items: start;
+      gap: 0.8rem;
+    }
+
+    .site-footer__tagline {
+      margin: 0;
+      color: rgb(255 243 224 / 72%);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    .site-footer__heading {
+      margin: 0 0 0.85rem;
+      color: var(--color-accent);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .site-footer__links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+    }
+
+    .site-footer__link {
+      width: fit-content;
+      color: rgb(255 243 224 / 78%);
+      font-size: 0.75rem;
+      transition: color 180ms ease;
+    }
+
+    .site-footer__link:hover {
+      color: var(--color-accent);
+    }
+
+    .site-footer__socials {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .site-footer__social {
+      display: grid;
+      width: 2.6rem;
+      height: 2.6rem;
+      place-items: center;
+      border: 1px solid rgb(198 240 60 / 45%);
+      border-radius: 50%;
+      color: var(--color-accent);
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .site-footer__social:hover {
+      transform: translateY(-2px);
+      background: var(--color-accent);
+      color: var(--color-background-deep);
+    }
+
+    .site-footer__social svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+
+    .site-footer__social .social-icon--fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .site-footer__bottom {
+      width: min(100%, var(--content-width));
+      margin: 2.25rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgb(255 243 224 / 14%);
+      color: rgb(255 243 224 / 68%);
+      font-size: 0.67rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (min-width: 42rem) {
+      .booking-form__datetime {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 40rem) {
+      .site-footer__inner {
+        grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+
+      .site-footer__links {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (min-width: 58rem) {
+      .contact__heading {
+        margin-bottom: 4rem;
+      }
+
+      .contact__layout {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(3rem, 7vw, 7rem);
+      }
+
+      .mobile-call-bar {
+        display: none;
+      }
+
+      .whatsapp-float {
+        right: 1.75rem;
+        bottom: 1.75rem;
+        width: 3.8rem;
+        height: 3.8rem;
+      }
+    }
+
+    @media (min-width: 42rem) {
+      .price-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(1.25rem, 4vw, 3.5rem);
+      }
+
+      .price-item:nth-child(-n + 2) {
+        border-top: 0;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .prices__heading {
+        margin-bottom: 3.5rem;
+      }
+
+      .prices__layout {
+        grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 0.8fr);
+        gap: clamp(2rem, 5vw, 5rem);
+      }
+
+      .price-art {
+        min-height: 28rem;
+      }
+    }
+
+    @media (min-width: 40rem) {
+      .why-us__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(2rem, 6vw, 6rem);
+        row-gap: 2.75rem;
+      }
+
+      .gallery__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 3.5rem;
+      }
+
+      .gallery__item,
+      .gallery__item--wide {
+        grid-column: auto;
+        aspect-ratio: 1.15 / 1;
+      }
+
+      .gallery__item:nth-child(2),
+      .gallery__item:nth-child(5) {
+        margin-block-start: 1.25rem;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 58rem) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .site-nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(1rem, 2.5vw, 2.25rem);
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      .site-nav__link {
+        padding: 0.5rem 0;
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 23rem) {
+      :root {
+        --page-gutter: 0.875rem;
+      }
+
+      .navbar {
+        gap: 0.4rem;
+      }
+
+      .wordmark {
+        gap: 0.3rem;
+      }
+
+      .wordmark__leaf {
+        width: 1.45rem;
+        height: 1.45rem;
+      }
+
+      .wordmark__name {
+        font-size: 1.05rem;
+      }
+
+      .wordmark__descriptor {
+        font-size: 0.43rem;
+        letter-spacing: 0.1em;
+      }
+
+      .button--nav {
+        min-height: 2.35rem;
+        padding: 0.55rem 0.65rem;
+        font-size: 0.6rem;
+      }
+
+      .nav-toggle {
+        width: 2.4rem;
+        height: 2.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .hero__content {
+      text-align: center;
+    }
+
+    @media (min-width: 48rem) {
+      .hero__content {
+        text-align: left;
+      }
+
+      .hero__actions {
+        gap: 1rem;
+      }
+
+      .services__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.5rem, 4vw, 4rem);
+        margin-top: 4.5rem;
+      }
+
+      .why-us__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 3rem);
+        margin-top: 4.5rem;
+      }
+
+      .why-point {
+        flex-direction: column;
+      }
+
+      .gallery__grid {
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 57.999rem) {
+      body {
+        padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .service-card,
+      .price-card,
+      .motion-ready .reveal,
+      .motion-ready .service-card:nth-child(2),
+      .motion-ready .service-card:nth-child(3) {
+        transform: none;
+        opacity: 1;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="wordmark" href="#home" aria-label="Balsam Wellness & Spa home">
+        <svg class="wordmark__leaf" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M33.5 6.5C19.2 6.8 9.5 10 7.2 19.2c-1.6 6.5 3.8 11 9.6 9.2C27 25.5 31.7 16.4 33.5 6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 34c5.1-9 11.6-14.9 20.6-20.4M15.2 24.9l-1-7.1m7.1.8 5.5-4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark__text">
+          <span class="wordmark__name">Balsam</span>
+          <span class="wordmark__descriptor">Wellness &amp; Spa</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="site-nav__link" href="#home">Home</a>
+        <a class="site-nav__link" href="#services">Services</a>
+        <a class="site-nav__link" href="#prices">Prices</a>
+        <a class="site-nav__link" href="#about">About</a>
+        <a class="site-nav__link" href="#contact">Contact</a>
+      </nav>
+      <a class="button button--nav" href="#contact">Book Now</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero__image" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="Relaxing massage treatment in a softly lit spa" fetchpriority="high">
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content reveal">
+        <p class="hero__eyebrow">Relax <span aria-hidden="true">•</span> Rejuvenate <span aria-hidden="true">•</span> Renew</p>
+        <h1 class="hero__title" id="hero-title">Relax. Rejuvenate. Renew.</h1>
+        <p class="hero__description">Spa &amp; Beauty, the best services.</p>
+        <div class="hero__actions">
+          <a class="button" href="#contact">Book Now</a>
+          <a class="button button--outline" href="#prices">View Prices</a>
+        </div>
+      </div>
+      <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 63C180 18 305 88 510 68s315-73 512-34 282 67 418 32v54H0V63Z"/>
+      </svg>
+    </section>
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__inner">
+        <p class="services__eyebrow reveal">A moment just for you</p>
+        <h2 class="services__title reveal" id="services-title">The Best Services</h2>
+        <div class="services__divider reveal" aria-hidden="true"></div>
+        <div class="services__grid">
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M11 22c1.8-4 5.1-6 9-6s7.2 2 9 6"/>
+                <path d="M8 26c2.8-2 5.8-3 9-3m15 3c-2.8-2-5.8-3-9-3"/>
+                <path d="M14 13c1.5-2 3.5-3 6-3s4.5 1 6 3M12 30h16"/>
+                <path d="M19 18c-1.5 2-1.5 3.5 0 5m3-5c1.5 2 1.5 3.5 0 5"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Massage Care</h3>
+            <p class="service-card__description">Thoughtful touch to ease tension and restore calm.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M20 6c-4.2 6.1-10 12.5-10 19a10 10 0 0 0 20 0c0-6.5-5.8-12.9-10-19Z"/>
+                <path d="M15 27c.5 2.2 2 3.5 4 4"/>
+                <path d="M27 13c1.5 1.8 2.7 3.6 3.5 5.3"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Oil Treatment</h3>
+            <p class="service-card__description">Nourishing botanicals leave skin softly renewed.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M10 28h20M12 24h16l-2-9H14l-2 9Z"/>
+                <path d="M16 15c0-2 2-2.5 2-4.5M23 15c0-2 2-2.5 2-4.5"/>
+                <path d="M9 32h22M14 28v4m12-4v4"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Spa Treatment</h3>
+            <p class="service-card__description">A restorative escape to revive body and spirit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="prices" id="prices" aria-labelledby="prices-title">
+      <div class="prices__inner">
+        <header class="prices__heading">
+          <p class="prices__eyebrow reveal">A little luxury, just for you</p>
+          <h2 class="prices__title reveal" id="prices-title">Our Prices</h2>
+          <div class="prices__divider reveal" aria-hidden="true"></div>
+        </header>
+        <div class="prices__layout">
+          <div class="price-card reveal">
+            <h3 class="price-card__heading">Treat yourself</h3>
+            <p class="price-card__currency">All prices in KES</p>
+            <dl class="price-list">
+              <div class="price-item">
+                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <dt class="price-item__name">Swedish Massage</dt>
+                <dd class="price-item__amount"><data value="2500">2,500</data></dd>
+              </div>
+              <div class="price-item">
+                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <dt class="price-item__name">Deep Tissue</dt>
+                <dd class="price-item__amount"><data value="3000">3,000</data></dd>
+              </div>
+              <div class="price-item">
+                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <dt class="price-item__name">Body Scrub</dt>
+                <dd class="price-item__amount"><data value="3000">3,000</data></dd>
+              </div>
+              <div class="price-item">
+                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <dt class="price-item__name">Four Hands Massage</dt>
+                <dd class="price-item__amount"><data value="5000">5,000</data></dd>
+              </div>
+              <div class="price-item">
+                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <dt class="price-item__name">Nuru Massage</dt>
+                <dd class="price-item__amount"><data value="5000">5,000</data></dd>
+              </div>
+              <div class="price-item">
+                <svg class="price-item__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <dt class="price-item__name">Swedish + Scrub</dt>
+                <dd class="price-item__amount"><data value="5000">5,000</data></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="price-art reveal">
+            <svg viewBox="0 0 360 390" role="img" aria-labelledby="price-art-title">
+              <title id="price-art-title">A frangipani flower resting beside smooth black spa stones</title>
+              <defs>
+                <linearGradient id="stone-shade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#48413F"/>
+                  <stop offset=".48" stop-color="#171516"/>
+                  <stop offset="1" stop-color="#080809"/>
+                </linearGradient>
+                <linearGradient id="petal-shade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFF8E9"/>
+                  <stop offset="1" stop-color="#E9D7B5"/>
+                </linearGradient>
+                <filter id="stone-shadow" x="-30%" y="-30%" width="160%" height="180%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+                  <feOffset dy="7"/>
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope=".28"/>
+                  </feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <ellipse cx="187" cy="345" rx="130" ry="17" fill="#260408" opacity=".3"/>
+              <g filter="url(#stone-shadow)">
+                <path d="M75 310c-4-25 20-46 60-50 47-5 105 3 133 20 25 15 21 41-5 54-35 18-142 18-176 0-8-4-12-13-12-24Z" fill="url(#stone-shade)" stroke="#68605B" stroke-opacity=".45" stroke-width="2"/>
+                <path d="M95 250c-2-22 20-41 54-45 38-5 90 2 113 17 21 14 18 37-6 49-30 15-119 15-147 0-9-5-13-12-14-21Z" fill="url(#stone-shade)" stroke="#716963" stroke-opacity=".48" stroke-width="2"/>
+                <path d="M119 193c0-20 18-35 45-39 31-4 72 1 91 14 19 13 16 32-5 43-24 13-96 13-119 0-8-4-12-10-12-18Z" fill="url(#stone-shade)" stroke="#81776F" stroke-opacity=".48" stroke-width="2"/>
+                <path d="M144 145c1-16 15-29 37-32 25-4 57 1 73 11 15 10 12 25-5 34-19 10-75 10-93 0-8-4-12-8-12-13Z" fill="url(#stone-shade)" stroke="#92877D" stroke-opacity=".5" stroke-width="2"/>
+                <path d="M154 126c8-7 20-11 34-12" fill="none" stroke="#E1D2BF" stroke-opacity=".3" stroke-linecap="round" stroke-width="2"/>
+                <path d="M129 176c10-8 23-12 37-13" fill="none" stroke="#D3C7B9" stroke-opacity=".24" stroke-linecap="round" stroke-width="2"/>
+                <path d="M104 234c12-9 27-13 43-14" fill="none" stroke="#D3C7B9" stroke-opacity=".22" stroke-linecap="round" stroke-width="2"/>
+                <path d="M85 293c14-10 33-14 52-14" fill="none" stroke="#D3C7B9" stroke-opacity=".2" stroke-linecap="round" stroke-width="2"/>
+              </g>
+              <g transform="translate(239 91) rotate(-13)">
+                <path d="M0-12C-25-47-51-34-37-8c-44-2-45 27-7 31-26 34-5 51 24 20 10 40 38 35 33-5 37 17 54-7 19-30 35-27 17-49-15-28C14-62-12-54 0-12Z" fill="url(#petal-shade)" stroke="#D7C6A7" stroke-width="1.5"/>
+                <path d="M0-12C-25-47-51-34-37-8c-44-2-45 27-7 31-26 34-5 51 24 20 10 40 38 35 33-5 37 17 54-7 19-30 35-27 17-49-15-28C14-62-12-54 0-12Z" fill="none" stroke="#FFFDF5" stroke-opacity=".68" stroke-width="1"/>
+                <circle r="12" fill="#E9C45D"/>
+                <circle r="5" fill="#C68A36"/>
+                <path d="M-5-10c-4-8-12-12-20-13m30 12c5-7 12-10 20-10M-12 2c-8-1-15 1-21 6m44-5c8 2 13 7 17 13M-7 9c-2 8-1 14 3 21" fill="none" stroke="#D0B98F" stroke-linecap="round" stroke-opacity=".62" stroke-width="1.2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="why-us" id="about" aria-labelledby="why-us-title">
+      <div class="why-us__inner">
+        <header class="why-us__heading">
+          <p class="why-us__eyebrow reveal">Your wellbeing, our priority</p>
+          <h2 class="why-us__title reveal" id="why-us-title">Why Choose Us</h2>
+          <div class="why-us__divider reveal" aria-hidden="true"></div>
+        </header>
+        <ul class="why-us__grid">
+          <li class="why-point reveal">
+            <span class="why-point__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3.5 14.6 8.8l5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3.5Z"/>
+                <path d="m9.5 12.5 1.7 1.7 3.5-3.7"/>
+              </svg>
+            </span>
+            <span>
+              <h3 class="why-point__title">Skilled Therapists</h3>
+              <p class="why-point__description">Caring hands and expert techniques, tailored to you.</p>
+            </span>
+          </li>
+          <li class="why-point reveal">
+            <span class="why-point__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h16M6 20V9l6-5 6 5v11"/>
+                <path d="M9 20v-6h6v6M9 9h.01M15 9h.01"/>
+                <path d="m10.5 10 1.1 1.1 2-2.2"/>
+              </svg>
+            </span>
+            <span>
+              <h3 class="why-point__title">Clean &amp; Serene</h3>
+              <p class="why-point__description">A peaceful, thoughtfully cared-for space to unwind.</p>
+            </span>
+          </li>
+          <li class="why-point reveal">
+            <span class="why-point__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20s-7-4.3-7-10a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 5.7-7 10-7 10Z"/>
+                <path d="M12 7c-.8 2.3-.8 4.5 0 6.5m0-4.2c1.2-.3 2.2-.9 3-1.8"/>
+              </svg>
+            </span>
+            <span>
+              <h3 class="why-point__title">Quality Oils</h3>
+              <p class="why-point__description">Pure, nourishing oils selected for a soothing experience.</p>
+            </span>
+          </li>
+          <li class="why-point reveal">
+            <span class="why-point__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18M17 7.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/>
+                <path d="M18.5 5.5v4m-2-2h4"/>
+              </svg>
+            </span>
+            <span>
+              <h3 class="why-point__title">Affordable Care</h3>
+              <p class="why-point__description">Make space for self-care with thoughtful, fair pricing.</p>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery__inner">
+        <header class="gallery__heading">
+          <p class="gallery__eyebrow reveal">A glimpse of calm</p>
+          <h2 class="gallery__title reveal" id="gallery-title">Spa Moments</h2>
+          <div class="gallery__divider reveal" aria-hidden="true"></div>
+        </header>
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--wide reveal">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Placeholder: a serene spa interior" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Placeholder: a relaxing massage treatment" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Placeholder: a peaceful wellness room" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Placeholder: a calming spa treatment space" loading="lazy">
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal">
+            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Placeholder: a tranquil spa setting" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Placeholder: a soothing spa retreat" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <header class="contact__heading">
+          <p class="contact__eyebrow reveal">We'd love to hear from you</p>
+          <h2 class="contact__title reveal" id="contact-title">Get in Touch</h2>
+          <div class="contact__divider reveal" aria-hidden="true"></div>
+        </header>
+        <div class="contact__layout">
+          <div class="contact__details reveal">
+            <p class="contact__intro">Ready for a little time to yourself? Call us or send a booking request and we'll be happy to help.</p>
+            <a class="button contact__call" href="tel:+254185035310">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.2 3.8 4.5 5.1c-.8.4-1.2 1.3-.9 2.2 1.8 5.8 6.3 10.3 12.1 12.1.9.3 1.8-.1 2.2-.9l1.3-2.7-4.1-2-1.5 2a14 14 0 0 1-5.4-5.4l2-1.5-2-4.1Z"/>
+              </svg>
+              Call Now: 0185035310
+            </a>
+            <dl class="contact__info">
+              <div class="contact__info-item">
+                <dt>Location</dt>
+                <dd>Location details coming soon.</dd>
+              </div>
+              <div class="contact__info-item">
+                <dt>Opening Hours</dt>
+                <dd>Opening hours to be announced.</dd>
+              </div>
+            </dl>
+          </div>
+          <form class="booking-form reveal" id="booking-form">
+            <div>
+              <h3 class="booking-form__title">Request a Booking</h3>
+              <p class="booking-form__hint">Share your preferred details and we'll continue your request on WhatsApp.</p>
+            </div>
+            <div class="booking-form__field">
+              <label for="booking-name">Your name</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+            </div>
+            <div class="booking-form__field">
+              <label for="booking-phone">Phone number</label>
+              <input id="booking-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter your phone number" required>
+            </div>
+            <div class="booking-form__field">
+              <label for="booking-service">Choose a service</label>
+              <select id="booking-service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option>Swedish Massage</option>
+                <option>Deep Tissue</option>
+                <option>Body Scrub</option>
+                <option>Four Hands Massage</option>
+                <option>Nuru Massage</option>
+                <option>Swedish + Scrub</option>
+                <option>Oil Treatment</option>
+                <option>Spa Treatment</option>
+              </select>
+            </div>
+            <div class="booking-form__datetime">
+              <div class="booking-form__field">
+                <label for="booking-date">Preferred date</label>
+                <input id="booking-date" name="date" type="date" required>
+              </div>
+              <div class="booking-form__field">
+                <label for="booking-time">Preferred time</label>
+                <input id="booking-time" name="time" type="time" required>
+              </div>
+            </div>
+            <button class="button booking-form__submit" type="submit">Continue on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner reveal">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="#home" aria-label="Balsam Wellness & Spa home">
+          <svg class="wordmark__leaf" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M33.5 6.5C19.2 6.8 9.5 10 7.2 19.2c-1.6 6.5 3.8 11 9.6 9.2C27 25.5 31.7 16.4 33.5 6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 34c5.1-9 11.6-14.9 20.6-20.4M15.2 24.9l-1-7.1m7.1.8 5.5-4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="wordmark__text">
+            <span class="wordmark__name">Balsam</span>
+            <span class="wordmark__descriptor">Wellness &amp; Spa</span>
+          </span>
+        </a>
+        <p class="site-footer__tagline">Relax <span aria-hidden="true">•</span> Rejuvenate <span aria-hidden="true">•</span> Renew</p>
+      </div>
+      <nav aria-label="Footer quick links">
+        <h2 class="site-footer__heading">Quick Links</h2>
+        <div class="site-footer__links">
+          <a class="site-footer__link" href="#home">Home</a>
+          <a class="site-footer__link" href="#services">Services</a>
+          <a class="site-footer__link" href="#prices">Prices</a>
+          <a class="site-footer__link" href="#about">About</a>
+          <a class="site-footer__link" href="#gallery">Gallery</a>
+          <a class="site-footer__link" href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div>
+        <h2 class="site-footer__heading">Follow Us</h2>
+        <div class="site-footer__socials">
+          <a class="site-footer__social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle class="social-icon--fill" cx="17.5" cy="6.8" r="1"/>
+            </svg>
+          </a>
+          <a class="site-footer__social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="social-icon--fill" d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V13h2.8v8h3.4Z"/>
+            </svg>
+          </a>
+          <a class="site-footer__social" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4v10.1a4.2 4.2 0 1 1-3.5-4.1"/>
+              <path d="M14 4c.4 2.5 2 4.2 4.5 4.6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="site-footer__bottom reveal">&copy; <span id="copyright-year"></span> Balsam Wellness &amp; Spa. All rights reserved.</p>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/254185035310?text=Hello%20Balsam%20Wellness%20%26%20Spa%2C%20I%27d%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat with Balsam Wellness & Spa on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 11.7a8.1 8.1 0 0 1-12 7.1L3 20l1.3-5a8.1 8.1 0 1 1 15.9-3.3Z"/>
+      <path d="M8.2 7.8c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.7c-.2.2-.1.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .3-.1.8-.5 1.1-.4.4-1.1.7-1.8.6-.7-.1-1.7-.4-2.8-1.2-1.3-.9-2.2-2-2.7-2.9-.5-.9-.5-1.7-.3-2.3.2-.5.5-.8.8-.9Z"/>
+    </svg>
+  </a>
+  <div class="mobile-call-bar">
+    <a class="button" href="tel:+254185035310">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.2 3.8 4.5 5.1c-.8.4-1.2 1.3-.9 2.2 1.8 5.8 6.3 10.3 12.1 12.1.9.3 1.8-.1 2.2-.9l1.3-2.7-4.1-2-1.5 2a14 14 0 0 1-5.4-5.4l2-1.5-2-4.1Z"/>
+      </svg>
+      Call 0185035310
+    </a>
+  </div>
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+
+        event.preventDefault();
+        target.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+    });
+
+    const navToggle = document.querySelector(".nav-toggle");
+    const siteNav = document.querySelector("#primary-navigation");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isOpen));
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navToggle.setAttribute("aria-expanded", "false");
+        siteNav.classList.remove("is-open");
+      }
+    });
+
+    const bookingForm = document.querySelector("#booking-form");
+    const bookingDate = document.querySelector("#booking-date");
+    document.querySelector("#copyright-year").textContent = new Date().getFullYear();
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 10);
+    bookingDate.min = localToday;
+
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+
+      const booking = new FormData(bookingForm);
+      const message = [
+        "Hello Balsam Wellness & Spa, I'd like to request a booking.",
+        `Name: ${booking.get("name")}`,
+        `Phone: ${booking.get("phone")}`,
+        `Service: ${booking.get("service")}`,
+        `Preferred date: ${booking.get("date")}`,
+        `Preferred time: ${booking.get("time")}`
+      ].join("\n");
+      const whatsappUrl = `https://wa.me/254185035310?text=${encodeURIComponent(message)}`;
+      const whatsappWindow = window.open(whatsappUrl, "_blank");
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+      } else {
+        window.location.assign(whatsappUrl);
+      }
+    });
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.documentElement.classList.add("motion-ready");
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+    }
+  </script>
+</body>
+</html>
